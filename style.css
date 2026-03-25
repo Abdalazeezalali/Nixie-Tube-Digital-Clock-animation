@@ -1,0 +1,134 @@
+ :root {
+            --nixie-orange: #ff5e00;
+            --nixie-glow: rgba(255, 100, 0, 0.5);
+            --bg-color: #050505;
+            --tube-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .clock-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 50px;
+            background: linear-gradient(145deg, #111, #000);
+            border-radius: 30px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.9);
+            border: 1px solid #1a1a1a;
+            position: relative;
+            transition: transform 0.1s ease;
+        }
+
+        .clock-container:active {
+            transform: scale(0.97);
+        }
+
+        .tube {
+            position: relative;
+            width: 70px;
+            height: 140px;
+            background: linear-gradient(to right, rgba(255,255,255,0.02), rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.02));
+            border-radius: 35px 35px 5px 5px;
+            border: 1px solid var(--tube-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        .tube::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            width: 10%;
+            height: 70%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            filter: blur(2px);
+        }
+
+        .digit {
+            font-size: 75px;
+            font-weight: bold;
+            color: var(--nixie-orange);
+            text-shadow: 
+                0 0 5px var(--nixie-orange),
+                0 0 15px var(--nixie-glow),
+                0 0 30px var(--nixie-glow),
+                0 0 50px var(--nixie-glow);
+            z-index: 2;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.1s;
+        }
+
+        .separator {
+            font-size: 40px;
+            color: var(--nixie-orange);
+            text-shadow: 0 0 10px var(--nixie-orange);
+            animation: pulse 1s infinite;
+            margin-top: -10px;
+        }
+
+        @keyframes pulse {
+            50% { opacity: 0.2; transform: scale(0.9); }
+        }
+
+        .base-stand {
+            position: absolute;
+            bottom: -10px;
+            width: 80px;
+            height: 15px;
+            background: #111;
+            border-bottom: 3px solid #000;
+            border-radius: 4px;
+        }
+
+        .particle {
+            position: absolute;
+            width: var(--size);
+            height: var(--size);
+            background: var(--color);
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px var(--color), 0 0 20px var(--color);
+            animation: slowSpark 1.5s cubic-bezier(0.1, 0, 0.3, 1) forwards;
+            z-index: 100;
+        }
+
+        @keyframes slowSpark {
+            0% { 
+                transform: translate(0, 0) scale(1); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translate(var(--dx), var(--dy)) scale(0); 
+                opacity: 0; 
+            }
+        }
+
+        .flicker {
+            animation: flicker-anim 0.15s ease-in-out;
+        }
+
+        @keyframes flicker-anim {
+            0% { opacity: 1; filter: brightness(1); }
+            50% { opacity: 0.3; filter: brightness(2); }
+            100% { opacity: 1; filter: brightness(1); }
+        }
